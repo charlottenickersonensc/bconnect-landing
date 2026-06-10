@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="c" data-serif="source" data-grid="on" data-motion="on">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BConnect — Make your legacy systems ready for safe, human-reviewed AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/bconnect.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="wordmark" href="../"><b>■</b>BCONNECT</a>
+  <div class="nav-right">
+    <span class="nav-status">AI Readiness</span>
+    <a class="btn btn-primary btn-sm" href="#contact">Assess AI-readiness</a>
+  </div>
+</nav>
+
+<main>
+
+  <header class="wrap hero" data-screen-label="Hero — AI-Ready">
+    <div class="hero-copy">
+      <p class="kicker rv">AI Readiness</p>
+      <h1 class="display rv rv-d1">Make your legacy systems ready for safe, <em>human-reviewed</em> AI.</h1>
+      <p class="lede rv rv-d2">BConnect turns scattered system knowledge into a trusted blueprint that AI assistants can use to support documentation, onboarding, testing, diagnosis, and modernization — under human supervision.</p>
+      <div class="hero-ctas rv rv-d3">
+        <a class="btn btn-primary" href="#contact">Build your AI-readiness blueprint</a>
+        <a class="btn btn-ghost" href="#contact">Assess where AI can safely assist</a>
+      </div>
+    </div>
+    <figure class="hero-visual rv rv-d2" style="margin: 0;">
+      <span class="tick-b"></span>
+      <canvas data-mode="boundary" aria-label="Animated diagram: AI requests travel toward a system, pause at human review gates on a trust boundary, then proceed inside"></canvas>
+      <figcaption class="visual-caption">
+        <span>Fig. C — AI trust boundary</span>
+        <span class="live">Reviewing</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <div class="term-strip">
+    <div class="wrap">
+      <span class="term-prefix">bconnect&gt;</span>
+      <span class="term-line" data-lines='["query \"why does LEDGER reject batch postings after 22:00?\" … answer grounded in validated blueprint §4.2", "draft test-cases --workflow BATCH-07 … 12 scenarios proposed → routed to expert review", "boundary check: change request on PLC-NET … BLOCKED — human approval required", "gap logged: no validated source for EDI-GW retry logic … queued for expert interview"]'><span class="txt"></span><span class="cursor"></span></span>
+    </div>
+  </div>
+
+  <section class="wrap section" data-screen-label="Problem">
+    <div class="section-head rv">
+      <span class="idx">01</span>
+      <span class="lbl">The problem</span>
+      <span class="rule"></span>
+    </div>
+    <div class="split">
+      <div>
+        <h2 class="section-title rv">AI cannot safely help with systems it does not understand.</h2>
+        <p class="lede rv rv-d1" style="margin-top: 26px;">Companies want AI to reduce maintenance burden, support modernization, and help teams work with old systems. But legacy systems are often too poorly documented, too interconnected, or too critical for generic AI tools to be trusted.</p>
+        <p class="lede rv rv-d2">AI may be able to summarize code or documents. Around critical systems, that is not enough.</p>
+      </div>
+      <div class="rv rv-d2">
+        <p class="chips-label">To assist safely, AI needs to understand</p>
+        <div class="audit-list">
+          <div class="audit-row"><span class="n">01</span><span class="q">System architecture &amp; dependencies</span><span class="tag">Context</span></div>
+          <div class="audit-row"><span class="n">02</span><span class="q">Business logic &amp; operational workflows</span><span class="tag">Context</span></div>
+          <div class="audit-row"><span class="n">03</span><span class="q">Risk boundaries</span><span class="tag">Context</span></div>
+          <div class="audit-row"><span class="n">04</span><span class="q">Compliance requirements</span><span class="tag">Context</span></div>
+          <div class="audit-row"><span class="n">05</span><span class="q">Human approval points</span><span class="tag">Context</span></div>
+          <div class="audit-row"><span class="n">06</span><span class="q">What it should never touch</span><span class="tag">Context</span></div>
+        </div>
+        <p class="audit-foot">Without this context, AI becomes risky, shallow — <strong>or unusable</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" data-screen-label="Blockers">
+    <div class="section-head rv">
+      <span class="idx">02</span>
+      <span class="lbl">What blocks adoption</span>
+      <span class="rule"></span>
+    </div>
+    <h2 class="section-title rv" style="margin-bottom: 48px;">AI adoption fails when the system context is missing.</h2>
+    <div class="cards rv rv-d1">
+      <div class="card">
+        <span class="n">A-01</span>
+        <h3>Generic AI lacks context</h3>
+        <p>It does not know which systems are critical, which dependencies matter, or which outputs need human review.</p>
+      </div>
+      <div class="card">
+        <span class="n">A-02</span>
+        <h3>Documentation is unreliable</h3>
+        <p>AI grounded in outdated documents produces confident but wrong answers.</p>
+      </div>
+      <div class="card">
+        <span class="n">A-03</span>
+        <h3>Risk boundaries are unclear</h3>
+        <p>Teams may not know where AI can safely assist and where it must escalate to humans.</p>
+      </div>
+      <div class="card">
+        <span class="n">A-04</span>
+        <h3>Auditability matters</h3>
+        <p>In regulated and operational environments, answers need traceability — not just fluency.</p>
+      </div>
+      <div class="card">
+        <span class="n">A-05</span>
+        <h3>Experts still need control</h3>
+        <p>AI should support expert teams, not bypass them.</p>
+      </div>
+      <div class="card">
+        <span class="n">A-06</span>
+        <h3 style="color: var(--accent);">The better question</h3>
+        <p>Not “can we use AI?” — but “what system knowledge does AI need before it can safely assist?” BConnect answers that.</p>
+        <p style="margin-top: auto;"><a class="btn btn-ghost btn-sm" href="#contact">Assess AI-readiness</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" data-screen-label="Solution">
+    <div class="section-head rv">
+      <span class="idx">03</span>
+      <span class="lbl">The approach</span>
+      <span class="rule"></span>
+    </div>
+    <div class="solution-grid">
+      <div>
+        <h2 class="section-title rv">BConnect creates the system blueprint AI needs.</h2>
+        <p class="lede rv rv-d1" style="margin-top: 26px;">BConnect structures legacy system knowledge into a human-reviewed foundation, so AI can become a safer, more useful assistant for the teams that own the system.</p>
+        <p class="lede rv rv-d2" style="margin-top: 20px;">It does not position AI as an autonomous replacement for system owners or engineers. It creates the trusted context layer that lets AI assist responsibly.</p>
+      </div>
+      <div class="rv rv-d2">
+        <p class="chips-label">The blueprint can support</p>
+        <div class="chips">
+          <span class="chip">Documentation assistance</span>
+          <span class="chip">System Q&amp;A</span>
+          <span class="chip">Onboarding support</span>
+          <span class="chip">Dependency exploration</span>
+          <span class="chip">Test-case drafting</span>
+          <span class="chip">Modernization planning</span>
+          <span class="chip">Compliance evidence</span>
+          <span class="chip">Risk flagging</span>
+          <span class="chip">Knowledge transfer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" data-screen-label="Trust model">
+    <div class="section-head rv">
+      <span class="idx">04</span>
+      <span class="lbl">The trust model</span>
+      <span class="rule"></span>
+    </div>
+    <h2 class="section-title rv" style="margin-bottom: 48px;">Useful, bounded, and always reviewed.</h2>
+    <div class="trust-grid rv rv-d1">
+      <div class="trust-col can">
+        <h3>AI can assist with</h3>
+        <ul>
+          <li>Summarizing documentation</li>
+          <li>Finding gaps and contradictions</li>
+          <li>Suggesting questions for experts</li>
+          <li>Mapping system relationships</li>
+          <li>Drafting test scenarios</li>
+          <li>Helping onboard new employees</li>
+          <li>Organizing compliance evidence</li>
+          <li>Supporting modernization planning</li>
+        </ul>
+      </div>
+      <div class="trust-col cannot">
+        <h3>AI should not autonomously</h3>
+        <ul>
+          <li>Change critical systems</li>
+          <li>Approve compliance conclusions</li>
+          <li>Make safety-critical decisions</li>
+          <li>Alter production workflows</li>
+          <li>Replace expert review</li>
+          <li>Act without traceability or escalation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" data-screen-label="How it works">
+    <div class="section-head rv">
+      <span class="idx">05</span>
+      <span class="lbl">How it works</span>
+      <span class="rule"></span>
+    </div>
+    <div class="steps rv rv-d1">
+      <div class="steps-rail" role="tablist">
+        <button class="step-btn" role="tab" data-meta="Output · System model" data-detail="Create a structured model of the system, its components, workflows, and dependencies.">
+          <span class="sn">Step 01</span><span class="st">Map</span>
+        </button>
+        <button class="step-btn" role="tab" data-meta="Output · Expert sign-off" data-detail="Your experts review and correct the system blueprint, so the AI’s foundation reflects production reality.">
+          <span class="sn">Step 02</span><span class="st">Validate</span>
+        </button>
+        <button class="step-btn" role="tab" data-meta="Output · Trust boundary matrix" data-detail="Identify where AI can assist, where human approval is required, and where AI should not act at all.">
+          <span class="sn">Step 03</span><span class="st">Bound</span>
+        </button>
+        <button class="step-btn" role="tab" data-meta="Output · Assistant prototype" data-detail="Use the blueprint to power a digital assistant that helps teams ask questions, retrieve context, and reason through modernization safely.">
+          <span class="sn">Step 04</span><span class="st">Assist</span>
+        </button>
+        <button class="step-btn" role="tab" data-meta="Output · Growing knowledge base" data-detail="When the assistant hits an unanswered question, the gap is logged and fed back into the knowledge base.">
+          <span class="sn">Step 05</span><span class="st">Improve</span>
+        </button>
+      </div>
+      <div class="step-detail">
+        <p></p>
+        <span class="step-meta"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact" data-screen-label="CTA">
+    <div class="wrap">
+      <p class="kicker rv" style="justify-content: center;">Next step</p>
+      <h2 class="display rv rv-d1">Before applying AI to legacy systems, give it the <em>context</em> it needs.</h2>
+      <p class="lede rv rv-d2">BConnect builds the trusted system blueprint required for safe, useful, human-reviewed AI assistance.</p>
+      <div class="rv rv-d3"><a class="btn btn-primary" href="#contact">Assess your AI-readiness</a></div>
+    </div>
+  </section>
+
+  <footer class="wrap footer" data-screen-label="Footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Not AI replacement. Human-reviewed system understanding.</h4>
+        <p>BConnect helps teams preserve knowledge, reduce risk, and make better modernization decisions. AI can assist with mapping, summarizing, organizing, and identifying gaps — but critical decisions remain human-reviewed and traceable.</p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost" href="#contact">Book a discovery call</a>
+        <span class="footer-meta">BConnect © 2026 · Industrial &amp; regulated systems</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<div class="switcher" aria-label="Variant switcher">
+  <span class="sw-label">Variant</span>
+  <a href="understand.html" data-variant-switch="a">A</a>
+  <a href="knowledge.html" data-variant-switch="b">B</a>
+  <a class="on" href="ai-ready.html" data-variant-switch="c">C</a>
+  <a href="savings.html" data-variant-switch="d">D</a>
+</div>
+
+<script src="../shared/bconnect.js"></script>
+<script src="../shared/ab-test.js"></script>
+</body>
+</html>

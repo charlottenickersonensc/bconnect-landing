@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="b" data-serif="source" data-grid="on" data-motion="on">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BConnect — Preserve critical system knowledge before it disappears</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/bconnect.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="wordmark" href="../"><b>■</b>BCONNECT</a>
+  <div class="nav-right">
+    <span class="nav-status">Knowledge Audit</span>
+    <a class="btn btn-primary btn-sm" href="#contact">Start an audit</a>
+  </div>
+</nav>
+
+<main>
+
+  <header class="wrap hero" data-screen-label="Hero — Knowledge">
+    <div class="hero-copy">
+      <p class="kicker rv">Knowledge Audit</p>
+      <h1 class="display rv rv-d1">Preserve critical system knowledge before it <em>disappears</em>.</h1>
+      <p class="lede rv rv-d2">BConnect helps companies capture, structure, and validate the knowledge behind legacy systems — so teams can maintain, onboard, modernize, and transfer expertise with less risk.</p>
+      <div class="hero-ctas rv rv-d3">
+        <a class="btn btn-primary" href="#contact">Map your critical system knowledge</a>
+        <a class="btn btn-ghost" href="#contact">Start a knowledge audit</a>
+      </div>
+    </div>
+    <figure class="hero-visual rv rv-d2" style="margin: 0;">
+      <span class="tick-b"></span>
+      <canvas data-mode="memory" aria-label="Animated diagram: system knowledge nodes fade over time, and a capture sweep restores them into a validated system memory"></canvas>
+      <figcaption class="visual-caption">
+        <span>Fig. B — Knowledge retention sweep</span>
+        <span class="live">Capturing</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <div class="term-strip">
+    <div class="wrap">
+      <span class="term-prefix">bconnect&gt;</span>
+      <span class="term-line" data-lines='["audit --scope BATCH-07 … 62% of critical logic known by 2 employees only", "ingest tickets/2014–2026 … 118 undocumented workarounds recovered", "interview --expert ENG-04 --duration 45min … 9 contradictions resolved", "alert: vendor contract for HIST-DB support expires in 14 months — no internal owner"]'><span class="txt"></span><span class="cursor"></span></span>
+    </div>
+  </div>
+
+  <section class="wrap section" data-screen-label="Problem">
+    <div class="section-head rv">
+      <span class="idx">01</span>
+      <span class="lbl">The problem</span>
+      <span class="rule"></span>
+    </div>
+    <div class="split">
+      <div>
+        <h2 class="section-title rv">Your system may be running on knowledge only a few people still have.</h2>
+        <p class="lede rv rv-d1" style="margin-top: 26px;">Many critical systems are not fully understood by the organization that depends on them. The system still functions — but the organization’s ability to understand and maintain it is quietly weakening.</p>
+        <p class="lede rv rv-d2">This is a silent risk. It surfaces the day an expert retires, a vendor relationship changes, or the system needs to be modified.</p>
+      </div>
+      <div class="rv rv-d2">
+        <p class="chips-label">Where the knowledge actually lives</p>
+        <div class="audit-list">
+          <div class="audit-row"><span class="n">01</span><span class="q">Long-tenured employees</span><span class="tag">At risk</span></div>
+          <div class="audit-row"><span class="n">02</span><span class="q">External vendors</span><span class="tag">At risk</span></div>
+          <div class="audit-row"><span class="n">03</span><span class="q">Outdated documentation</span><span class="tag">At risk</span></div>
+          <div class="audit-row"><span class="n">04</span><span class="q">Old tickets &amp; incident histories</span><span class="tag">At risk</span></div>
+          <div class="audit-row"><span class="n">05</span><span class="q">Informal workarounds &amp; spreadsheets</span><span class="tag">At risk</span></div>
+          <div class="audit-row"><span class="n">06</span><span class="q">Undocumented code &amp; tribal knowledge</span><span class="tag">At risk</span></div>
+        </div>
+        <p class="audit-foot">When you finally need to act, you may discover you don’t know enough to <strong>act safely</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" data-screen-label="What goes wrong">
+    <div class="section-head rv">
+      <span class="idx">02</span>
+      <span class="lbl">What usually goes wrong</span>
+      <span class="rule"></span>
+    </div>
+    <h2 class="section-title rv" style="margin-bottom: 48px;">Legacy risk is often knowledge risk.</h2>
+    <div class="cards rv rv-d1">
+      <div class="card">
+        <span class="n">K-01</span>
+        <h3>Experts become bottlenecks</h3>
+        <p>A few people are asked the same questions repeatedly because no one else understands the system.</p>
+      </div>
+      <div class="card">
+        <span class="n">K-02</span>
+        <h3>Vendors hold the context</h3>
+        <p>The company depends on external vendors not just for support, but for basic understanding of its own systems.</p>
+      </div>
+      <div class="card">
+        <span class="n">K-03</span>
+        <h3>Documentation cannot be trusted</h3>
+        <p>Documents exist, but they no longer match production reality.</p>
+      </div>
+      <div class="card">
+        <span class="n">K-04</span>
+        <h3>Onboarding is slow</h3>
+        <p>New engineers need months to understand systems that better maps, examples, and structured knowledge could explain in weeks.</p>
+      </div>
+      <div class="card">
+        <span class="n">K-05</span>
+        <h3>Modernization stalls</h3>
+        <p>Teams cannot replace what they cannot explain.</p>
+      </div>
+      <div class="card">
+        <span class="n">K-06</span>
+        <h3 style="color: var(--accent);">Sound familiar?</h3>
+        <p>A knowledge audit shows you exactly where understanding is concentrated — and what happens if it walks out the door.</p>
+        <p style="margin-top: auto;"><a class="btn btn-ghost btn-sm" href="#contact">Start an audit</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" data-screen-label="Solution">
+    <div class="section-head rv">
+      <span class="idx">03</span>
+      <span class="lbl">The approach</span>
+      <span class="rule"></span>
+    </div>
+    <div class="solution-grid">
+      <div>
+        <h2 class="section-title rv">Scattered knowledge becomes operational memory.</h2>
+        <p class="lede rv rv-d1" style="margin-top: 26px;">BConnect identifies what is known, what is missing, what is contradictory, and what requires expert validation — then turns it into a structured, traceable system memory.</p>
+        <p class="lede rv rv-d2" style="margin-top: 20px;">The goal is not to replace experts. It is to help experts transfer knowledge faster, end the repeated questions, and make critical system understanding available to the wider team.</p>
+      </div>
+      <div class="rv rv-d2">
+        <p class="chips-label">One audit captures</p>
+        <div class="chips">
+          <span class="chip">How the system works</span>
+          <span class="chip">Why key decisions were made</span>
+          <span class="chip">Dependent processes</span>
+          <span class="chip">Exceptions &amp; workarounds</span>
+          <span class="chip">Known risks</span>
+          <span class="chip">Documentation gaps</span>
+          <span class="chip">Who holds critical knowledge</span>
+          <span class="chip">What new hires need first</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" data-screen-label="How it works">
+    <div class="section-head rv">
+      <span class="idx">04</span>
+      <span class="lbl">How it works</span>
+      <span class="rule"></span>
+    </div>
+    <div class="steps rv rv-d1">
+      <div class="steps-rail" role="tablist">
+        <button class="step-btn" role="tab" data-meta="Output · Knowledge risk shortlist" data-detail="Determine which systems, processes, or workflows depend on concentrated expert knowledge.">
+          <span class="sn">Step 01</span><span class="st">Identify</span>
+        </button>
+        <button class="step-btn" role="tab" data-meta="Output · Source inventory" data-detail="Review available documentation, tickets, diagrams, runbooks, vendor notes, process descriptions, and code references.">
+          <span class="sn">Step 02</span><span class="st">Ingest</span>
+        </button>
+        <button class="step-btn" role="tab" data-meta="Output · Knowledge map" data-detail="Create a structured view of what is known, missing, ambiguous, or expert-dependent.">
+          <span class="sn">Step 03</span><span class="st">Map</span>
+        </button>
+        <button class="step-btn" role="tab" data-meta="Output · Validated answers" data-detail="Short, focused expert sessions that clarify only the gaps and contradictions — not month-long brain dumps.">
+          <span class="sn">Step 04</span><span class="st">Interview</span>
+        </button>
+        <button class="step-btn" role="tab" data-meta="Output · Reusable system memory" data-detail="Produce a knowledge base, system map, and digital-assistant foundation that future teams can actually use.">
+          <span class="sn">Step 05</span><span class="st">Preserve</span>
+        </button>
+      </div>
+      <div class="step-detail">
+        <p></p>
+        <span class="step-meta"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact" data-screen-label="CTA">
+    <div class="wrap">
+      <p class="kicker rv" style="justify-content: center;">Next step</p>
+      <h2 class="display rv rv-d1">Don’t let critical knowledge <em>leave</em> with your experts.</h2>
+      <p class="lede rv rv-d2">Capture what your organization knows before it becomes impossible to recover.</p>
+      <div class="rv rv-d3"><a class="btn btn-primary" href="#contact">Start a knowledge audit</a></div>
+    </div>
+  </section>
+
+  <footer class="wrap footer" data-screen-label="Footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Not AI replacement. Human-reviewed system understanding.</h4>
+        <p>BConnect helps teams preserve knowledge, reduce risk, and make better modernization decisions. AI can assist with mapping, summarizing, organizing, and identifying gaps — but critical decisions remain human-reviewed and traceable.</p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost" href="#contact">Book a discovery call</a>
+        <span class="footer-meta">BConnect © 2026 · Industrial &amp; regulated systems</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<div class="switcher" aria-label="Variant switcher">
+  <span class="sw-label">Variant</span>
+  <a href="understand.html" data-variant-switch="a">A</a>
+  <a class="on" href="knowledge.html" data-variant-switch="b">B</a>
+  <a href="ai-ready.html" data-variant-switch="c">C</a>
+  <a href="savings.html" data-variant-switch="d">D</a>
+</div>
+
+<script src="../shared/bconnect.js"></script>
+<script src="../shared/ab-test.js"></script>
+</body>
+</html>
