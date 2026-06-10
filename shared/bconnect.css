@@ -689,15 +689,16 @@ html[data-motion="off"] .term-line .cursor { animation: none; }
 
 /* ---------- reveal ---------- */
 
-.rv { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
-.rv.on { opacity: 1; transform: none; }
+.rv { opacity: 1; transform: none; }
+html.js .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+html.js .rv.on { opacity: 1; transform: none; }
 .rv-d1 { transition-delay: 0.08s; }
 .rv-d2 { transition-delay: 0.16s; }
 .rv-d3 { transition-delay: 0.24s; }
 @media (prefers-reduced-motion: reduce) {
-  .rv { opacity: 1; transform: none; transition: none; }
+  html.js .rv { opacity: 1; transform: none; transition: none; }
 }
-html[data-motion="off"] .rv { opacity: 1; transform: none; transition: none; }
+html.js[data-motion="off"] .rv { opacity: 1; transform: none; transition: none; }
 
 /* ---------- responsive ---------- */
 

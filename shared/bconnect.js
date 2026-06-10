@@ -551,12 +551,11 @@
       var r = el.getBoundingClientRect();
       if (r.top < vh && r.bottom > 0) el.classList.add("on");
     });
-    // Fallback 2: if IO never fires (some embedded contexts), reveal all after 1s.
+    // Fallback 2: if IO is throttled or misses long-page sections, never leave
+    // production content permanently hidden.
     setTimeout(function () {
-      var any = false;
-      els.forEach(function (el) { if (el.classList.contains("on")) any = true; });
-      if (!any) els.forEach(function (el) { el.classList.add("on"); });
-    }, 1000);
+      els.forEach(function (el) { el.classList.add("on"); });
+    }, 1600);
   }
 
   /* ---------------- boot ---------------- */

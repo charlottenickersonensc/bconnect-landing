@@ -1,15 +1,10 @@
-# BConnect landing page experiment
+# BConnect landing page
 
-Static landing page set for four BConnect positioning variants. It is designed to run on GitHub Pages or any static host.
+Static BConnect landing page designed to run on GitHub Pages or any static host.
 
-## Variants
+## Page
 
-- `A` understand: `variants/understand.html`
-- `B` knowledge: `variants/knowledge.html`
-- `C` AI-ready: `variants/ai-ready.html`
-- `D` savings: `variants/savings.html`
-
-The root `index.html` assigns visitors evenly across the four variants, stores the assignment in `localStorage`, and redirects to the assigned page. Use `?variant=a`, `?variant=b`, `?variant=c`, or `?variant=d` to force a variant. Use `?reset_ab=1` to clear the stored assignment.
+The root `index.html` is the deployable landing page. It includes a PLC / Industrial Automation and ERP Audit use-case toggle, interactive product preview mockups, and integration logo grids.
 
 ## Local preview
 
@@ -19,29 +14,15 @@ python3 -m http.server 5173
 
 Then open `http://localhost:5173`.
 
-## Experiment tracking
+## Shared files
 
-`shared/ab-test.js` emits:
-
-- `variant_view`
-- `section_view`
-- `cta_click`
-- `variant_switch`
-
-Events are sent to any analytics already present on the page:
-
-- `window.dataLayer` for GA4 / Google Tag Manager
-- `window.plausible(...)`
-- `window.posthog.capture(...)`
-- a custom endpoint set with `window.BCONNECT_ANALYTICS_ENDPOINT` or `<meta name="bconnect:analytics-endpoint" content="https://...">`
-
-Without an analytics provider, assignment still works locally, but no results are collected.
+- `shared/bconnect.css` contains the base landing-page design system.
+- `shared/bconnect.js` powers the hero canvas animation and scroll reveals.
+- `shared/bconnect-mocks.css` and `shared/bconnect-mocks.js` power the in-page product preview interactions.
 
 ## GitHub Pages
 
 1. Create a repository and push these files.
 2. In GitHub, go to Settings -> Pages.
 3. Set the source to the branch/folder that contains `index.html`.
-4. Open the Pages URL and confirm it redirects to one of the four variants.
-
-This folder was not a Git repository when implemented, so no branch was changed.
+4. Open the Pages URL and confirm the landing page loads directly.

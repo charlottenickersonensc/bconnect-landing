@@ -1,83 +1,810 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-serif="source" data-grid="on" data-motion="on">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BConnect</title>
-<meta name="robots" content="noindex">
+<title>BConnect — You can’t modernize what you don’t fully understand</title>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/bconnect.css">
+<link rel="stylesheet" href="shared/bconnect-mocks.css">
 <style>
-  :root { color-scheme: dark; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #050d16;
-    color: #e9f1f3;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  }
-  main { max-width: 680px; padding: 32px; }
-  a { color: #3fd8c8; }
+/* ---------- brand glyph ---------- */
+.wordmark .logo-b { height: 28px; width: auto; display: block; color: var(--accent); }
+
+/* ---------- integrations grid ---------- */
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.logo-grid.cols5 { grid-template-columns: repeat(5, 1fr); }
+.logo-tile {
+  border: 1px solid var(--line);
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 12px;
+  text-align: center;
+  background: rgba(7, 19, 31, 0.4);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.logo-tile:hover { border-color: var(--line-strong); background: var(--bg-2); }
+.logo-tile .licon { width: 30px; height: 30px; object-fit: contain; margin-bottom: 2px; }
+.logo-tile .lname {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.logo-tile .ltype {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.logo-tile.more { border-style: dashed; border-color: var(--line-strong); }
+.logo-tile.more .lname { color: var(--accent); }
+
+/* ---------- use-case toggle bar ---------- */
+.uc-bar {
+  position: sticky;
+  top: 64px;
+  z-index: 40;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  backdrop-filter: blur(12px);
+}
+.uc-bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.uc-title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 0;
+}
+.uc-title b { color: var(--accent); font-weight: 500; font-style: italic; }
+.uc-tabs {
+  display: flex;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+}
+.uc-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 14px 24px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.uc-tab + .uc-tab { border-left: 1px solid var(--line-strong); }
+.uc-tab::before {
+  content: "";
+  width: 7px; height: 7px;
+  border: 1px solid currentColor;
+  flex: none;
+}
+.uc-tab:hover { color: var(--ink); background: var(--accent-dim); }
+.uc-tab[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.uc-tab[aria-selected="true"]::before { background: var(--accent-ink); border-color: var(--accent-ink); }
+
+/* ---------- use-case visibility ---------- */
+body[data-usecase="plc"] .uc-erp { display: none; }
+body[data-usecase="erp"] .uc-plc { display: none; }
+
+/* ---------- intro standfirst ---------- */
+.standfirst {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 25px;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 26px 0 0;
+  max-width: 22em;
+}
+
+/* ---------- photo frames ---------- */
+.photo-frame {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, rgba(8, 20, 32, 0.6), rgba(5, 13, 22, 0.9));
+  margin: 64px 0 0;
+}
+.photo-frame::before, .photo-frame::after,
+.photo-frame .tick-b::before, .photo-frame .tick-b::after {
+  content: "";
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.photo-frame::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.photo-frame::after { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.photo-frame .tick-b::before { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.photo-frame .tick-b::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+.photo-frame .frame-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+.photo-frame .frame-caption .ref { color: var(--accent); }
+
+/* capabilities header w/ product shot */
+.cap-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: 72px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+.cap-head .photo-frame { margin: 0; }
+
+/* ---------- CTA secondary row ---------- */
+.cta-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+@media (max-width: 1020px) {
+  .cap-head { grid-template-columns: 1fr; gap: 40px; }
+  .logo-grid, .logo-grid.cols5 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .logo-grid, .logo-grid.cols5 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .uc-bar { position: static; }
+  .uc-bar .wrap { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .uc-tabs { width: 100%; }
+  .uc-tab { flex: 1; justify-content: center; padding: 13px 10px; }
+}
 </style>
 </head>
-<body>
-<main>
-  <h1>BConnect</h1>
-  <p>Loading the landing page experiment.</p>
-  <noscript>
-    <p>JavaScript is required for randomized assignment. Choose a variant:</p>
-    <p>
-      <a href="variants/understand.html?variant=a">A</a>
-      <a href="variants/knowledge.html?variant=b">B</a>
-      <a href="variants/ai-ready.html?variant=c">C</a>
-      <a href="variants/savings.html?variant=d">D</a>
-    </p>
-  </noscript>
-</main>
+<body data-usecase="plc">
 <script>
 (function () {
-  "use strict";
-
-  var storageKey = "bconnect_ab_variant";
-  var variants = {
-    a: "variants/understand.html",
-    b: "variants/knowledge.html",
-    c: "variants/ai-ready.html",
-    d: "variants/savings.html"
-  };
-  var keys = Object.keys(variants);
-  var params = new URLSearchParams(window.location.search);
-
-  if (params.get("reset_ab") === "1") {
-    try { window.localStorage.removeItem(storageKey); } catch (e) {}
-    params.delete("reset_ab");
-  }
-
-  function randomVariant() {
-    if (window.crypto && window.crypto.getRandomValues) {
-      var bucket = new Uint32Array(1);
-      window.crypto.getRandomValues(bucket);
-      return keys[bucket[0] % keys.length];
-    }
-    return keys[Math.floor(Math.random() * keys.length)];
-  }
-
-  var requested = (params.get("variant") || params.get("v") || "").toLowerCase();
-  var variant = /^[abcd]$/.test(requested) ? requested : "";
-
-  if (!variant) {
-    try { variant = window.localStorage.getItem(storageKey) || ""; } catch (e) {}
-  }
-  if (!/^[abcd]$/.test(variant)) variant = randomVariant();
-
-  try { window.localStorage.setItem(storageKey, variant); } catch (e) {}
-
-  params.set("variant", variant);
-  params.set("experiment", "bconnect-landing-v1");
-
-  var query = params.toString();
-  window.location.replace(variants[variant] + (query ? "?" + query : "") + window.location.hash);
+  try {
+    var u = localStorage.getItem("bc-usecase");
+    if (u === "erp" || u === "plc") document.body.setAttribute("data-usecase", u);
+  } catch (e) {}
 })();
 </script>
+
+<nav class="nav">
+  <a class="wordmark" href="./"><svg class="logo-b" viewBox="44 34 108 130" aria-label="BConnect" role="img"><rect x="48" y="40" width="19" height="80" fill="currentColor"></rect><circle cx="107" cy="121" r="30" fill="none" stroke="currentColor" stroke-width="19"></circle></svg></a>
+  <div class="nav-right">
+    <a class="btn btn-primary btn-sm" href="#contact">Assess your risk</a>
+  </div>
+</nav>
+
+<main>
+
+  <header class="wrap hero" data-screen-label="Hero">
+    <div class="hero-copy">
+      <h1 class="display rv rv-d1">You can’t modernize what you don’t <em>fully understand</em>.</h1>
+      <p class="lede rv rv-d2">BConnect helps industrial and regulated companies map, document, and de-risk legacy systems before attempting modernization, replacement, or AI-assisted transformation.</p>
+      <div class="hero-ctas rv rv-d3">
+        <a class="btn btn-primary" href="#contact">Assess your modernization risk</a>
+        <a class="btn btn-ghost" href="#contact">Book a discovery call</a>
+      </div>
+    </div>
+    <figure class="hero-visual rv rv-d2" style="margin: 0;">
+      <span class="tick-b"></span>
+      <canvas data-mode="map" aria-label="Animated diagram: a scan line progressively maps unknown legacy system components into a dependency graph"></canvas>
+      <figcaption class="visual-caption">
+        <span>Fig. A — System discovery scan</span>
+        <span class="live">Scanning</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <div class="uc-bar" data-screen-label="Use-case toggle">
+    <div class="wrap">
+      <h2 class="uc-title">BConnect. Built for <b>complex legacy systems</b>.</h2>
+      <div class="uc-tabs" role="tablist" aria-label="Use case">
+        <button class="uc-tab" role="tab" data-uc="plc" aria-selected="true">PLC / Industrial Automation</button>
+        <button class="uc-tab" role="tab" data-uc="erp" aria-selected="false">ERP Audit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PLC / INDUSTRIAL AUTOMATION ================= -->
+  <div class="uc uc-plc">
+
+    <section class="wrap section" data-screen-label="PLC — Use case intro">
+      <div class="section-head rv">
+        <span class="idx">01</span>
+        <span class="lbl">Use case · PLC / Industrial automation</span>
+        <span class="rule"></span>
+      </div>
+      <div class="split">
+        <div>
+          <h2 class="section-title rv">Before you touch that legacy PLC</h2>
+          <p class="standfirst rv rv-d1">The line is running. The problem is that nobody fully trusts the picture.</p>
+        </div>
+        <div>
+          <p class="lede rv rv-d1">Legacy PLC systems often keep production moving for years, but after vendor changes, emergency fixes, drive replacements, undocumented I/O changes, HMI edits, and network updates, the system running on the plant floor no longer matches the documentation.</p>
+          <p class="lede rv rv-d2">BConnect gives industrial teams a live, searchable blueprint of legacy PLC systems — connecting code, tags, devices, drawings, HMI screens, network context, and expert knowledge in one place.</p>
+        </div>
+      </div>
+      <figure class="photo-frame wide rv rv-d2" style="margin-top: 64px;">
+        <span class="tick-b"></span>
+        <div class="mock" aria-label="Product preview: trace an interlock across code, devices, drawings, and HMI">
+          <div class="mock-bar">
+            <span class="mb-crumb">PLANT-02 / LINE-3 / <b>PLC-04</b></span>
+            <span class="mock-search"><span class="mag">⌕</span>why does this interlock exist?<span class="cursor2"></span></span>
+            <span class="mb-env">Read-only</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-rail">
+              <p class="rail-label">Routines</p>
+              <div class="rail-item" data-pick="1"><span>R_MAIN</span><span class="c">12</span></div>
+              <div class="rail-item sel" data-pick="1"><span>R_COOL</span><span class="c">31</span></div>
+              <div class="rail-item" data-pick="1"><span>R_CONVEY</span><span class="c">24</span></div>
+              <div class="rail-item" data-pick="1"><span>R_SAFETY</span><span class="c">9</span></div>
+              <div class="rail-item" data-pick="1"><span>FB_G120</span><span class="c">6</span></div>
+              <div class="rail-item" data-pick="1"><span>DB_RECIPE</span><span class="c">—</span></div>
+            </div>
+            <div class="mock-main">
+              <p class="rung-label">Rung 14 · Cooling pump permissive</p>
+              <div class="rung">
+                <span class="rail-v"></span><span class="wire"></span>
+                <button class="contact" data-show="tt118">TT118_OK</button><span class="wire"></span>
+                <button class="contact" data-show="mix2">MIX2_RUN</button><span class="wire"></span>
+                <button class="contact warn" data-show="byp" data-default="1">/BYP_B3</button><span class="wire"></span>
+                <button class="coil" data-show="pump">PUMP4_EN</button><span class="wire"></span>
+                <span class="rail-v"></span>
+              </div>
+              <div class="rung dim">
+                <span class="rail-v"></span><span class="wire"></span>
+                <span class="contact">LVL_HI</span><span class="wire"></span>
+                <span class="contact">T_201.DN</span><span class="wire"></span>
+                <span class="coil">VLV310_EN</span><span class="wire"></span>
+                <span class="rail-v"></span>
+              </div>
+              <p class="rung-hint">Click a tag to trace it across code, devices, drawings, and HMI</p>
+            </div>
+            <aside class="mock-side">
+              <p class="side-label">Trace</p>
+              <div class="mock-pane" data-pane="tt118">
+                <p class="mp-title">TT118_OK <span class="t">Sensor</span></p>
+                <div class="mp-row"><span class="mp-k">Device</span><span class="mp-v">Temp transmitter <em>TT-118</em> · cooling loop</span></div>
+                <div class="mp-row"><span class="mp-k">Drawing</span><span class="mp-v">E-114 rev C · point missing from drawing</span></div>
+                <div class="mp-row"><span class="mp-k">Note</span><span class="mp-v">“Reads low after washdown” — R. Maas, 2021</span></div>
+                <span class="flag">Known failure mode</span>
+              </div>
+              <div class="mock-pane" data-pane="mix2">
+                <p class="mp-title">MIX2_RUN <span class="t">Cross-PLC</span></p>
+                <div class="mp-row"><span class="mp-k">Source</span><span class="mp-v">Written by <em>PLC-03</em> · R_MAIN, rung 3</span></div>
+                <div class="mp-row"><span class="mp-k">HMI</span><span class="mp-v">Screen MIX-OVERVIEW · alarm 217</span></div>
+                <div class="mp-row"><span class="mp-k">Change</span><span class="mp-v">2019-11 · vendor visit, notes linked</span></div>
+                <span class="flag ok">Documented</span>
+              </div>
+              <div class="mock-pane" data-pane="byp">
+                <p class="mp-title">/BYP_B3 <span class="t">Bypass</span></p>
+                <div class="mp-row"><span class="mp-k">Added</span><span class="mp-v">2014-06 · <em>no comment on record</em></span></div>
+                <div class="mp-row"><span class="mp-k">Author</span><span class="mp-v">Maintenance laptop · user unknown</span></div>
+                <div class="mp-row"><span class="mp-k">Risk</span><span class="mp-v">May protect a machine condition nobody remembers</span></div>
+                <span class="flag">Undocumented — validate first</span>
+              </div>
+              <div class="mock-pane" data-pane="pump">
+                <p class="mp-title">PUMP4_EN <span class="t">Output</span></p>
+                <div class="mp-row"><span class="mp-k">Output</span><span class="mp-v">O:4/2 · pump <em>P-204</em></span></div>
+                <div class="mp-row"><span class="mp-k">Chain</span><span class="mp-v">Interlock chain 3 deep · 2 cross-PLC</span></div>
+                <div class="mp-row"><span class="mp-k">Drawing</span><span class="mp-v">E-114 · matches field wiring</span></div>
+                <span class="flag ok">Mapped</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+        <figcaption class="frame-caption">
+          <span><span class="ref">Fig. 01</span> — Trace an interlock across code, devices, drawings, and HMI</span>
+          <span>Interactive preview</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section" data-screen-label="PLC — Pain points">
+      <div class="section-head rv">
+        <span class="idx">02</span>
+        <span class="lbl">Pain points</span>
+        <span class="rule"></span>
+      </div>
+      <h2 class="section-title rv" style="margin-bottom: 48px;">What makes legacy PLC changes risky?</h2>
+      <div class="cards rv rv-d1">
+        <div class="card">
+          <span class="n">P-01</span>
+          <h3>Missing source, tags, and comments</h3>
+          <p>Older PLCs may not store the original source file, tag descriptions, or comments. Even when the program can be uploaded, teams are left with registers, addresses, abbreviated tags, and logic that no longer explains itself.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-02</span>
+          <h3>Siemens and drive “era” mismatches</h3>
+          <p>A Siemens G120 drive may depend on logic inherited from older MM4 blocks. The wrong revision, block, connection format, or drive assumption can create unpredictable behavior.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-03</span>
+          <h3>Unknown interlocks and permissives</h3>
+          <p>An old permissive, timer, bypass, or interlock may have been added years ago to protect a machine condition nobody remembers. Removing it blindly can create production or safety risk.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-04</span>
+          <h3>Hidden dependencies across PLCs, HMIs, drives, and devices</h3>
+          <p>A bit may be written by another PLC. A Modbus register may come from a third-party device. An HMI alarm may show a symptom, not the root cause. A sensor or loose wire may look like a software issue.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-05</span>
+          <h3>Drawings and reality no longer match</h3>
+          <p>Electrical drawings, P&amp;IDs, SOPs, I/O lists, network diagrams, and asset inventories are often updated separately — if they are updated at all.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-06</span>
+          <h3>Nobody wants to be the last person who touched it</h3>
+          <p>If something breaks after a change, the person who touched the system last gets blamed — even when the real cause is an old sensor, wiring issue, or pre-existing workaround.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" data-screen-label="PLC — Capabilities">
+      <div class="section-head rv">
+        <span class="idx">03</span>
+        <span class="lbl">Inside the product</span>
+        <span class="rule"></span>
+      </div>
+      <div class="cap-head">
+        <div>
+          <h2 class="section-title rv">BConnect turns scattered PLC knowledge into a live system blueprint.</h2>
+          <p class="lede rv rv-d1" style="margin: 26px 0 0;">BConnect connects your existing automation artifacts and makes them searchable, explainable, and easier to validate.</p>
+        </div>
+        <figure class="photo-frame rv rv-d2" style="margin: 0;">
+          <span class="tick-b"></span>
+          <div class="mock" aria-label="Product preview: documentation drift scan">
+            <div class="mock-bar">
+              <span class="mb-crumb">DRIFT SCAN / <b>PLC-04</b></span>
+              <span class="mb-env" style="margin-left: auto;">5 artifacts</span>
+            </div>
+            <div class="mock-list">
+              <div class="ls-row" data-show="d1" data-default="1"><span class="f">IO-204.xlsx<small>I/O list</small></span><span class="st bad">9 missing</span></div>
+              <div class="ls-row" data-show="d2"><span class="f">Drawing E-114 rev C<small>Electrical</small></span><span class="st bad">Stale</span></div>
+              <div class="ls-row" data-show="d3"><span class="f">SOP-117 Cooling<small>Procedure</small></span><span class="st ok">Current</span></div>
+              <div class="ls-row" data-show="d4"><span class="f">P&amp;ID 88-02<small>Process</small></span><span class="st bad">Contradicts</span></div>
+              <div class="ls-row" data-show="d5"><span class="f">Vendor note ’19<small>Email thread</small></span><span class="st">Expert-only</span></div>
+            </div>
+            <div class="mock-detail">
+              <div class="mock-pane" data-pane="d1"><p><em>9 I/O points</em> live on the rack but absent from the list. BConnect drafted the missing entries from the live scan — pending expert review.</p></div>
+              <div class="mock-pane" data-pane="d2"><p>Field wiring matches <em>rev D</em>; the site archive holds rev C. BConnect links both and flags the gap.</p></div>
+              <div class="mock-pane" data-pane="d3"><p>Matches the validated blueprint. <em>No action needed.</em></p></div>
+              <div class="mock-pane" data-pane="d4"><p>Valve V-310 shown <em>NC</em> on the P&amp;ID, <em>NO</em> on drawing E-114. Routed to expert review.</p></div>
+              <div class="mock-pane" data-pane="d5"><p>The drive swap procedure exists only in a 2019 email thread. <em>Captured into the blueprint.</em></p></div>
+            </div>
+            <div class="mock-foot"><span>Blueprint coverage</span><span class="meter"><i></i></span><span>71%</span></div>
+          </div>
+          <figcaption class="frame-caption">
+            <span><span class="ref">Fig. 02</span> — Documentation drift scan</span>
+            <span>Interactive preview</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="cards rv rv-d2">
+        <div class="card">
+          <span class="n">C-01</span>
+          <h3>PLC logic understanding</h3>
+          <p>Organize routines, function blocks, data blocks, tags, registers, timers, counters, permissives, interlocks, alarms, indirect addressing, comments, missing comments, and unclear logic.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-02</span>
+          <h3>Physical device and I/O mapping</h3>
+          <p>Connect logic to sensors, actuators, motors, pumps, valves, drives, panels, wiring, I/O lists, electrical drawings, field devices, and known failure modes.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-03</span>
+          <h3>HMI and operator workflow mapping</h3>
+          <p>Link HMI screens, alarms, setpoints, recipes, warnings, fault messages, manual modes, and operator actions to the underlying PLC logic.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-04</span>
+          <h3>OT network and asset inventory</h3>
+          <p>Map PLC-to-PLC communication, third-party devices, IP addresses, VLANs, firewall rules, remote access paths, asset ownership, data flows, and change history.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-05</span>
+          <h3>Documentation drift detection</h3>
+          <p>Identify missing I/O lists, stale electrical drawings, outdated P&amp;IDs, incomplete SOPs, undocumented temporary fixes, contradictory vendor notes, and expert-only knowledge.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-06</span>
+          <h3>AI assistant layer</h3>
+          <p>Allow teams to ask questions across PLC files, drawings, HMI screens, vendor notes, network records, and expert explanations — without allowing AI to touch production systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" data-screen-label="PLC — Integrations">
+      <div class="section-head rv">
+        <span class="idx">04</span>
+        <span class="lbl">Integrations</span>
+        <span class="rule"></span>
+      </div>
+      <h2 class="section-title rv" style="margin-bottom: 48px;">Integrates with the tools your plant already runs.</h2>
+      <div class="logo-grid cols5 rv rv-d1">
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=siemens.com&amp;sz=64" alt="Siemens TIA Portal logo"><span class="lname">Siemens TIA Portal</span><span class="ltype">PLC engineering</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=siemens.com&amp;sz=64" alt="Step 7 logo"><span class="lname">Step 7</span><span class="ltype">PLC engineering</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=www.rockwellautomation.com&amp;sz=64" alt="Studio 5000 logo"><span class="lname">Studio 5000</span><span class="ltype">Allen-Bradley</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=www.rockwellautomation.com&amp;sz=64" alt="RSLogix logo"><span class="lname">RSLogix</span><span class="ltype">PLC engineering</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=inductiveautomation.com&amp;sz=64" alt="Ignition logo"><span class="lname">Ignition</span><span class="ltype">SCADA</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=siemens.com&amp;sz=64" alt="WinCC logo"><span class="lname">WinCC</span><span class="ltype">HMI / SCADA</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=www.rockwellautomation.com&amp;sz=64" alt="FactoryTalk logo"><span class="lname">FactoryTalk</span><span class="ltype">HMI / SCADA</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=aveva.com&amp;sz=64" alt="Wonderware / AVEVA logo"><span class="lname">Wonderware / AVEVA</span><span class="ltype">SCADA</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=opcfoundation.org&amp;sz=64" alt="OPC UA logo"><span class="lname">OPC UA</span><span class="ltype">Protocol</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=mqtt.org&amp;sz=64" alt="MQTT logo"><span class="lname">MQTT</span><span class="ltype">Protocol</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=netbox.dev&amp;sz=64" alt="NetBox logo"><span class="lname">NetBox</span><span class="ltype">Network inventory</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=nozominetworks.com&amp;sz=64" alt="Nozomi logo"><span class="lname">Nozomi</span><span class="ltype">OT security</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=claroty.com&amp;sz=64" alt="Claroty logo"><span class="lname">Claroty</span><span class="ltype">OT security</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=forescout.com&amp;sz=64" alt="Forescout logo"><span class="lname">Forescout</span><span class="ltype">OT security</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=autodesk.com&amp;sz=64" alt="AutoCAD Electrical logo"><span class="lname">AutoCAD Electrical</span><span class="ltype">Electrical CAD</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=eplan.com&amp;sz=64" alt="EPLAN logo"><span class="lname">EPLAN</span><span class="ltype">Electrical CAD</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=sharepoint.com&amp;sz=64" alt="SharePoint logo"><span class="lname">SharePoint</span><span class="ltype">Documents</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=microsoft.com&amp;sz=64" alt="Visio logo"><span class="lname">Visio</span><span class="ltype">Diagrams</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=diagrams.net&amp;sz=64" alt="draw.io logo"><span class="lname">draw.io</span><span class="ltype">Diagrams</span></div>
+        <div class="logo-tile more"><span class="lname">+ Your stack</span><span class="ltype">Connectors &amp; file import</span></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= ERP AUDIT ================= -->
+  <div class="uc uc-erp">
+
+    <section class="wrap section" data-screen-label="ERP — Use case intro">
+      <div class="section-head rv">
+        <span class="idx">01</span>
+        <span class="lbl">Use case · ERP audit</span>
+        <span class="rule"></span>
+      </div>
+      <div class="split">
+        <div>
+          <h2 class="section-title rv">Garbage in, garbage out</h2>
+          <p class="standfirst rv rv-d1">An ERP report is only as reliable as the data, workflows, controls, and manual processes behind it.</p>
+        </div>
+        <div>
+          <p class="lede rv rv-d1">When those pieces are scattered across systems, spreadsheets, approvals, and people’s heads, finance teams are forced to become ERP detectives — tracing transactions, rebuilding evidence, and reconciling reality by hand.</p>
+          <p class="lede rv rv-d2">BConnect connects the hidden workflow behind the number, so audit evidence is easier to find, explain, validate, and reuse.</p>
+        </div>
+      </div>
+      <figure class="photo-frame wide rv rv-d2" style="margin-top: 64px;">
+        <span class="tick-b"></span>
+        <div class="mock" aria-label="Product preview: trace a ledger number back through the workflow behind it">
+          <div class="mock-bar">
+            <span class="mb-crumb">CLOSE 2026-05 / <b>GL-4410</b></span>
+            <span class="mock-search"><span class="mag">⌕</span>trace: accrued freight — why doesn’t it tie?<span class="cursor2"></span></span>
+            <span class="mb-env">Read-only</span>
+          </div>
+          <div class="pipe">
+            <button class="pnode" data-show="wms">WMS<small>Source system</small></button>
+            <span class="parr">→</span>
+            <button class="pnode" data-show="mm">SAP MM<small>ERP module</small></button>
+            <span class="parr">→</span>
+            <button class="pnode" data-show="gl">GL-4410<small>Ledger</small></button>
+            <span class="parr">→</span>
+            <button class="pnode warn" data-show="xls" data-default="1">FRT-12.xlsx<small>Spreadsheet</small></button>
+            <span class="parr">→</span>
+            <button class="pnode" data-show="rec">RECON AP-07<small>Reconciliation</small></button>
+            <span class="parr">→</span>
+            <button class="pnode" data-show="pack">FIN PACK<small>Report</small></button>
+          </div>
+          <p class="pipe-hint">Click a step to see its owner, evidence, and risk</p>
+          <div class="mock-detail">
+            <div class="mock-pane" data-pane="wms">
+              <div class="mp-cols">
+                <div class="mp-row"><span class="mp-k">Owner</span><span class="mp-v">Logistics · J. Brandt</span></div>
+                <div class="mp-row"><span class="mp-k">Feed</span><span class="mp-v">Nightly interface · no manual touch</span></div>
+                <span class="flag ok">Automated</span>
+              </div>
+            </div>
+            <div class="mock-pane" data-pane="mm">
+              <div class="mp-cols">
+                <div class="mp-row"><span class="mp-k">Owner</span><span class="mp-v">IT-ERP team</span></div>
+                <div class="mp-row"><span class="mp-k">Logic</span><span class="mp-v">GR/IR posting rules v7 · linked</span></div>
+                <span class="flag ok">Documented</span>
+              </div>
+            </div>
+            <div class="mock-pane" data-pane="gl">
+              <div class="mp-cols">
+                <div class="mp-row"><span class="mp-k">Owner</span><span class="mp-v">GL team</span></div>
+                <div class="mp-row"><span class="mp-k">Activity</span><span class="mp-v">2 manual JEs each close · support linked</span></div>
+                <span class="flag">Manual entries</span>
+              </div>
+            </div>
+            <div class="mock-pane" data-pane="xls">
+              <div class="mp-cols">
+                <div class="mp-row"><span class="mp-k">Owner</span><span class="mp-v">M. Osei · <em>only person who runs it</em></span></div>
+                <div class="mp-row"><span class="mp-k">Transform</span><span class="mp-v">14-step macro · last edited 2023</span></div>
+                <span class="flag">Known to one person</span>
+              </div>
+            </div>
+            <div class="mock-pane" data-pane="rec">
+              <div class="mp-cols">
+                <div class="mp-row"><span class="mp-k">Owner</span><span class="mp-v">AP team</span></div>
+                <div class="mp-row"><span class="mp-k">Tie-out</span><span class="mp-v">$4.2k unexplained variance</span></div>
+                <span class="flag">Does not tie</span>
+              </div>
+            </div>
+            <div class="mock-pane" data-pane="pack">
+              <div class="mp-cols">
+                <div class="mp-row"><span class="mp-k">Owner</span><span class="mp-v">Controller</span></div>
+                <div class="mp-row"><span class="mp-k">Uses</span><span class="mp-v">GL-4410 + adjustment after pull</span></div>
+                <span class="flag">Adjusted after pull</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="frame-caption">
+          <span><span class="ref">Fig. 01</span> — Trace the number back through the workflow behind it</span>
+          <span>Interactive preview</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap section" data-screen-label="ERP — Pain points">
+      <div class="section-head rv">
+        <span class="idx">02</span>
+        <span class="lbl">Pain points</span>
+        <span class="rule"></span>
+      </div>
+      <h2 class="section-title rv" style="margin-bottom: 48px;">What makes ERP audit so painful?</h2>
+      <div class="cards rv rv-d1">
+        <div class="card">
+          <span class="n">P-01</span>
+          <h3>Reports technically work, but do not make operational sense</h3>
+          <p>A report may produce output, but finance still needs to understand where the data came from, which filters were applied, what manual adjustments happened afterward, and whether it ties to the reconciliation.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-02</span>
+          <h3>Reconciliations depend on invisible manual work</h3>
+          <p>Finance teams investigate variances, resolve duplicate transactions, fix master-data issues, chase approvals, and reconcile outputs that should have tied automatically.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-03</span>
+          <h3>Controls exist on paper, but not always in the system</h3>
+          <p>Audit teams need to show who owns the control, where the evidence lives, how the control operates, what exceptions occurred, and whether the process changed since last year.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-04</span>
+          <h3>Shadow Excel becomes the real system of record</h3>
+          <p>When the ERP cannot answer the audit question directly, teams export, transform, reconcile, and explain in spreadsheets.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-05</span>
+          <h3>Critical knowledge sits with one accountant or system owner</h3>
+          <p>Often, only one person knows why a report must be pulled a certain way, why a reconciliation needs three manual steps, or why an approval workflow breaks.</p>
+        </div>
+        <div class="card">
+          <span class="n">P-06</span>
+          <h3>ERP migrations expose everything nobody documented</h3>
+          <p>Moving from SAP ECC to S/4HANA, Oracle to SAP, GP to Dynamics, or legacy systems to modern ERP forces teams to rediscover the reports, controls, data flows, and manual workarounds finance already depends on.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" data-screen-label="ERP — Capabilities">
+      <div class="section-head rv">
+        <span class="idx">03</span>
+        <span class="lbl">Inside the product</span>
+        <span class="rule"></span>
+      </div>
+      <div class="cap-head">
+        <div>
+          <h2 class="section-title rv">BConnect turns ERP audit evidence into a reusable system blueprint.</h2>
+          <p class="lede rv rv-d1" style="margin: 26px 0 0;">BConnect connects the pieces of ERP audit evidence that are usually scattered across systems, people, documents, spreadsheets, and recurring audit requests.</p>
+        </div>
+        <figure class="photo-frame rv rv-d2" style="margin: 0;">
+          <span class="tick-b"></span>
+          <div class="mock" aria-label="Product preview: control evidence workspace">
+            <div class="mock-bar">
+              <span class="mb-crumb">CONTROLS / <b>C-203</b></span>
+              <span class="mb-env" style="margin-left: auto;">Owner · A. Verhoeven</span>
+            </div>
+            <div class="mock-titlerow">
+              <span class="name">Three-way match override review</span>
+              <span class="meta">Monthly · Key control</span>
+            </div>
+            <div class="mock-tabs">
+              <button class="mtab" data-show="ev" data-default="1">Evidence</button>
+              <button class="mtab" data-show="ex">Exceptions</button>
+              <button class="mtab" data-show="hi">History</button>
+            </div>
+            <div class="mock-list">
+              <div class="mock-pane" data-pane="ev">
+                <div class="ls-row static"><span class="f">ME2N override report<small>SAP export · tied to recon</small></span><span class="st ok">Linked</span></div>
+                <div class="ls-row static"><span class="f">Approval workflow log<small>Workflow WF-204</small></span><span class="st ok">Linked</span></div>
+                <div class="ls-row static"><span class="f">Reviewer sign-off · May<small>Awaiting upload</small></span><span class="st bad">Missing</span></div>
+                <div class="ls-row static"><span class="f">Prior-year PBC request<small>PBC-2025-118</small></span><span class="st ok">Linked</span></div>
+              </div>
+              <div class="mock-pane" data-pane="ex">
+                <div class="ls-row static"><span class="f">2026-04 · Override without PO<small>Investigated · JE corrected</small></span><span class="st ok">Resolved</span></div>
+                <div class="ls-row static"><span class="f">2026-05 · Duplicate vendor match<small>Routed to control owner</small></span><span class="st bad">Open</span></div>
+              </div>
+              <div class="mock-pane" data-pane="hi">
+                <div class="ls-row static"><span class="f">2026-01 · Reviewer reassigned<small>K. Lim → A. Verhoeven</small></span><span class="st ok">Captured</span></div>
+                <div class="ls-row static"><span class="f">2025-11 · Threshold raised to €10k<small>Change evidence linked</small></span><span class="st ok">Captured</span></div>
+              </div>
+            </div>
+            <div class="mock-foot"><span>AI drafts the evidence index — it cannot approve or conclude</span></div>
+          </div>
+          <figcaption class="frame-caption">
+            <span><span class="ref">Fig. 02</span> — Control evidence workspace</span>
+            <span>Interactive preview</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="cards rv rv-d2">
+        <div class="card">
+          <span class="n">C-01</span>
+          <h3>Report-to-reconciliation mapping</h3>
+          <p>Link ERP reports to the reconciliations, adjustments, source systems, owners, controls, and audit evidence that depend on them.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-02</span>
+          <h3>Control evidence workspace</h3>
+          <p>Organize control descriptions, control owners, review steps, approval workflows, exception logs, supporting reports, screenshots, exports, reconciliations, access evidence, change evidence, and prior-year audit requests.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-03</span>
+          <h3>ERP workflow and data lineage map</h3>
+          <p>Trace how transactions move from operational activity through ERP modules, interfaces, manual uploads, transformations, reconciliations, consolidation tools, and reporting outputs.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-04</span>
+          <h3>Manual workaround inventory</h3>
+          <p>Surface manual journal entries, recurring spreadsheet adjustments, approval re-routing, offline reconciliations, duplicate vendor cleanup, master-data corrections, report formatting fixes, and undocumented close procedures.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-05</span>
+          <h3>Master data and ownership clarity</h3>
+          <p>Map ownership and dependencies across vendors, customers, GL accounts, cost centers, entities, approval thresholds, roles, reporting hierarchies, fixed assets, leases, inventory, and intercompany relationships.</p>
+        </div>
+        <div class="card">
+          <span class="n">C-06</span>
+          <h3>AI assistant layer</h3>
+          <p>Allow finance and audit teams to ask questions across controls, reports, reconciliations, ERP workflows, evidence folders, and prior-year audit requests — without allowing AI to post entries, approve controls, or make audit conclusions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" data-screen-label="ERP — Integrations">
+      <div class="section-head rv">
+        <span class="idx">04</span>
+        <span class="lbl">Integrations</span>
+        <span class="rule"></span>
+      </div>
+      <h2 class="section-title rv" style="margin-bottom: 48px;">Integrates with the systems finance already runs.</h2>
+      <div class="logo-grid rv rv-d1">
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=sap.com&amp;sz=64" alt="SAP logo"><span class="lname">SAP</span><span class="ltype">ERP</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=oracle.com&amp;sz=64" alt="Oracle logo"><span class="lname">Oracle</span><span class="ltype">ERP</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=netsuite.com&amp;sz=64" alt="NetSuite logo"><span class="lname">NetSuite</span><span class="ltype">ERP</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=dynamics.microsoft.com&amp;sz=64" alt="Microsoft Dynamics logo"><span class="lname">Microsoft Dynamics</span><span class="ltype">ERP</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=sage.com&amp;sz=64" alt="Sage logo"><span class="lname">Sage</span><span class="ltype">ERP</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=oracle.com&amp;sz=64" alt="JD Edwards logo"><span class="lname">JD Edwards</span><span class="ltype">ERP</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=workday.com&amp;sz=64" alt="Workday logo"><span class="lname">Workday</span><span class="ltype">Finance &amp; HCM</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=ibm.com&amp;sz=64" alt="AS/400 logo"><span class="lname">AS/400</span><span class="ltype">Legacy platform</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=blackline.com&amp;sz=64" alt="BlackLine logo"><span class="lname">BlackLine</span><span class="ltype">Close &amp; recon</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=oracle.com&amp;sz=64" alt="Hyperion logo"><span class="lname">Hyperion</span><span class="ltype">Consolidation</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=prophix.com&amp;sz=64" alt="Prophix logo"><span class="lname">Prophix</span><span class="ltype">FP&amp;A</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=salesforce.com&amp;sz=64" alt="Salesforce logo"><span class="lname">Salesforce</span><span class="ltype">CRM</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=chargebee.com&amp;sz=64" alt="Chargebee logo"><span class="lname">Chargebee</span><span class="ltype">Billing</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=microsoft.com&amp;sz=64" alt="Excel logo"><span class="lname">Excel</span><span class="ltype">Spreadsheets</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=app.powerbi.com&amp;sz=64" alt="Power BI logo"><span class="lname">Power BI</span><span class="ltype">Reporting</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=sharepoint.com&amp;sz=64" alt="SharePoint logo"><span class="lname">SharePoint</span><span class="ltype">Documents</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=atlassian.com&amp;sz=64" alt="Confluence logo"><span class="lname">Confluence</span><span class="ltype">Knowledge</span></div>
+        <div class="logo-tile"><img class="licon" src="https://www.google.com/s2/favicons?domain=drive.google.com&amp;sz=64" alt="Google Drive logo"><span class="lname">Google Drive</span><span class="ltype">Documents</span></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= FINAL CTA (per use case) ================= -->
+  <section class="cta" id="contact" data-screen-label="Final CTA">
+    <div class="wrap uc uc-plc">
+      <p class="kicker rv" style="justify-content: center;">Next step</p>
+      <h2 class="display rv rv-d1">Before you touch the old PLC, give your team a <em>trusted system blueprint</em>.</h2>
+      <p class="lede rv rv-d2">BConnect turns scattered PLC files, HMI screens, drawings, network records, vendor notes, and expert knowledge into a productized system map your team can actually use.</p>
+      <div class="cta-btns rv rv-d3">
+        <a class="btn btn-primary" href="#contact">Assess your legacy PLC risk</a>
+        <a class="btn btn-ghost" href="#contact">See how BConnect maps a PLC system</a>
+      </div>
+    </div>
+    <div class="wrap uc uc-erp">
+      <p class="kicker rv" style="justify-content: center;">Next step</p>
+      <h2 class="display rv rv-d1">Stop rebuilding the same audit evidence <em>every year</em>.</h2>
+      <p class="lede rv rv-d2">BConnect turns ERP reports, reconciliations, controls, spreadsheets, approvals, and finance knowledge into a trusted audit-ready blueprint.</p>
+      <div class="cta-btns rv rv-d3">
+        <a class="btn btn-primary" href="#contact">Map your ERP audit evidence</a>
+        <a class="btn btn-ghost" href="#contact">See how BConnect builds an audit blueprint</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap footer" data-screen-label="Footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Not AI replacement. Human-reviewed system understanding.</h4>
+        <p>BConnect helps teams preserve knowledge, reduce risk, and make better modernization decisions. AI can assist with mapping, summarizing, organizing, and identifying gaps — but critical decisions remain human-reviewed and traceable.</p>
+      </div>
+      <div class="footer-right">
+        <a class="btn btn-ghost" href="#contact">Book a discovery call</a>
+        <span class="footer-meta">BConnect © 2026 · Industrial &amp; regulated systems</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+/* Use-case toggle */
+(function () {
+  "use strict";
+  var KEY = "bc-usecase";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".uc-tab"));
+
+  function apply(u, fromUser) {
+    document.body.setAttribute("data-usecase", u);
+    tabs.forEach(function (b) {
+      b.setAttribute("aria-selected", b.dataset.uc === u ? "true" : "false");
+    });
+    if (fromUser) {
+      try { localStorage.setItem(KEY, u); } catch (e) {}
+      /* reveal everything in the newly shown blocks so nothing stays hidden */
+      document.querySelectorAll(".uc-" + u + " .rv").forEach(function (el) {
+        el.classList.add("on");
+      });
+    }
+  }
+
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () { apply(b.dataset.uc, true); });
+  });
+
+  apply(document.body.getAttribute("data-usecase") || "plc", false);
+})();
+</script>
+<script src="shared/bconnect-mocks.js"></script>
+<script src="shared/bconnect.js"></script>
+
 </body>
 </html>
